@@ -7,6 +7,9 @@
 A personal assistant that runs on your own computer. It keeps what it learns in one personal folder,
 and it can change its own code — but a change is applied only after its tests pass and you approve it.
 
+The story behind this project: [Stumbling Into RSI](https://wslee-portfolio.web.app/blog/2026-10-20-stumbling-into-rsi-part-1), an 18-part blog
+series. In a hurry? Read [the conclusion](https://wslee-portfolio.web.app/blog/2026-12-24-stumbling-into-rsi-part-18).
+
 - **Your computer, your folder.** One small Node.js program, a window in your browser at `127.0.0.1`, and one
   personal folder that holds everything about you (settings, schedule, notes, keys, records).
   Moving the folder moves the assistant; deleting it makes it forget. (Changes you approved to the app
