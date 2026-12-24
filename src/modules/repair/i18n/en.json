@@ -1,0 +1,17 @@
+{
+  "repair.proposed": "Made a change card: \"{title}\". Nothing runs yet — press Start drafting in Changes (up to {limit} tokens for this change); you approve the result there.",
+  "repair.unavailable": "Self-repair is not available in this install.",
+  "repair.refused": "Not done: {reason}.",
+  "repair.no_body": "No change drafter is chosen. Pick one in Settings.",
+  "repair.note_ready": "A change passed its checks and waits for your approval: \"{title}\".",
+  "repair.note_refused": "A drafted change did not pass its checks: \"{title}\".",
+  "repair.note_setting": "No code change needed for \"{title}\": a setting does it.",
+  "repair.note_failed": "The change \"{title}\" could not be drafted ({reason}).",
+  "repair.note_waiting": "A change card waits for you: \"{title}\". Press Start drafting in Changes to begin.",
+  "repair.note_stopped": "Stopped drafting \"{title}\".",
+  "repair.note_start_failed": "The app did not start with \"{title}\", so it was undone. Details are in Changes.",
+  "repair.note_effect_ok": "\"{title}\" went in, and its check request showed the change working.",
+  "repair.note_effect_failed": "\"{title}\" went in, but its check request did not show the change working, so it was undone. Details are in Changes.",
+  "repair.note_effect_unmeasured": "\"{title}\" went in; its check could not run this time, so it was kept. Details are in Changes.",
+  "repair.note_effect_undo_failed": "\"{title}\" did not show its effect and could not be undone by itself. Undo it in Changes."
+}

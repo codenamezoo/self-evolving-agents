@@ -1,0 +1,130 @@
+// Core knobs: language, port, model slot, budgets.
+export const declaration = {
+  name: 'core',
+  summary: 'Shared settings: user language, web port, model slot, search slot, daily budgets.',
+  capabilities: [
+    {
+      name: 'core.change_setting',
+      summary: 'Change one setting of this app because the person asked for it in this request (value as text: "true", "30", "07:30"). Not for the model, search service, budgets, port, Telegram or change-drafting settings: those stay on the Settings page.',
+      input: {
+        type: 'object',
+        fields: {
+          key: { type: 'string', required: true, min: 1, max: 100 },
+          value: { type: 'string', required: true, max: 500 },
+        },
+      },
+      output: {
+        type: 'object',
+        fields: {
+          key: { type: 'string', required: true },
+          label: { type: 'string', required: true },
+          before: { type: 'string', required: true },
+          after: { type: 'string', required: true },
+        },
+      },
+    },
+  ],
+  slots: ['model'],
+  knobs: [
+    {
+      key: 'core.language',
+      type: 'string',
+      enum: ['en', 'ko'],
+      default: 'en',
+      label: { en: 'Language', ko: '언어' },
+    },
+    {
+      key: 'core.port',
+      type: 'integer',
+      min: 1024,
+      max: 65535,
+      default: 4870,
+      restart: true,
+      label: { en: 'Port', ko: '포트' },
+    },
+    {
+      key: 'core.model.provider',
+      type: 'string',
+      enumFrom: 'model.providers',
+      default: '',
+      label: { en: 'Model provider', ko: '모델 제공자' },
+    },
+    {
+      key: 'core.model.name',
+      type: 'string',
+      default: '',
+      label: { en: 'Model', ko: '모델' },
+    },
+    {
+      key: 'core.model.base_url',
+      type: 'string',
+      default: '',
+      label: { en: 'Model server address', ko: '모델 서버 주소' },
+    },
+    {
+      key: 'core.model.fallback.provider',
+      type: 'string',
+      enumFrom: 'model.providers',
+      default: '',
+      label: { en: 'Stand-in model provider', ko: '대역 모델 제공자' },
+    },
+    {
+      key: 'core.model.fallback.name',
+      type: 'string',
+      default: '',
+      label: { en: 'Stand-in model', ko: '대역 모델' },
+    },
+    {
+      key: 'core.model.fallback.base_url',
+      type: 'string',
+      default: '',
+      label: { en: 'Stand-in model server address', ko: '대역 모델 서버 주소' },
+    },
+    {
+      key: 'core.search.provider',
+      type: 'string',
+      enumFrom: 'search.providers',
+      default: 'free',
+      label: { en: 'Search provider', ko: '검색 제공자' },
+    },
+    {
+      key: 'core.search.base_url',
+      type: 'string',
+      default: '',
+      label: { en: 'Search server address', ko: '검색 서버 주소' },
+    },
+    {
+      key: 'core.budget.daily_tokens',
+      type: 'integer',
+      min: 0,
+      default: 2000000,
+      label: { en: 'Daily token limit (all work)', ko: '하루 토큰 상한(모든 일)' },
+    },
+    {
+      key: 'core.budget.job_tokens',
+      type: 'integer',
+      min: 1000,
+      default: 300000,
+      label: { en: 'Token limit for one request', ko: '요청 하나 토큰 상한' },
+    },
+    {
+      key: 'core.budget.background_daily_tokens',
+      type: 'integer',
+      min: 0,
+      default: 500000,
+      label: { en: 'Daily token limit (work you did not ask for)', ko: '하루 토큰 상한(시키지 않은 일)' },
+    },
+    {
+      key: 'core.push.telegram',
+      type: 'boolean',
+      default: false,
+      label: { en: 'Also send to Telegram', ko: '텔레그램으로도 보내기' },
+    },
+    {
+      key: 'core.push.telegram_chat_id',
+      type: 'string',
+      default: '',
+      label: { en: 'Telegram chat id', ko: '텔레그램 채팅 id' },
+    },
+  ],
+};

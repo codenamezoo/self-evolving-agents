@@ -1,0 +1,12 @@
+{
+  "memory.bad_date": "날짜 형식이 올바르지 않습니다: {value}",
+  "memory.user_page": "{topic} 페이지는 사용자가 마지막으로 썼으므로 백그라운드 작업이 덮어쓸 수 없습니다.",
+  "memory.not_found": "{id}에 해당하는 기억을 찾지 못했습니다.",
+  "memory.store_broken": "기억 파일 {file} 의 {line}번째 줄을 읽을 수 없습니다. 아무것도 바꾸지 않았습니다.",
+  "memory.secret_yes": "저장",
+  "memory.secret_no": "저장 안 함",
+  "memory.secret_ask_password": "비밀번호로 보입니다. 개인 폴더에 그대로(암호화 없이) 남습니다. 그래도 저장할까요?",
+  "memory.secret_ask_card": "카드 번호로 보입니다. 개인 폴더에 그대로(암호화 없이) 남습니다. 그래도 저장할까요?",
+  "memory.secret_ask_key": "접속 키로 보입니다. 개인 폴더에 그대로(암호화 없이) 남습니다. 그래도 저장할까요?",
+  "memory.secret_ask_id_number": "주민등록번호로 보입니다. 개인 폴더에 그대로(암호화 없이) 남습니다. 그래도 저장할까요?"
+}

@@ -1,0 +1,5 @@
+{
+  "research.no_findings": "그 질문에 대해 공개 웹에서 검증된 내용을 찾지 못했습니다.",
+  "research.url_refused": "허용되지 않는 주소입니다: {url}",
+  "research.fetch_failed": "{url} 을(를) 읽지 못했습니다({reason})."
+}

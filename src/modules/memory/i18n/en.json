@@ -1,0 +1,12 @@
+{
+  "memory.bad_date": "That date does not look right: {value}",
+  "memory.user_page": "You last wrote the page for {topic}; background work may not change it.",
+  "memory.not_found": "Nothing stored under {id}.",
+  "memory.store_broken": "The memory file {file} has an unreadable line {line}. Nothing was changed.",
+  "memory.secret_yes": "Keep it",
+  "memory.secret_no": "Do not keep it",
+  "memory.secret_ask_password": "This looks like a password. It would be kept as plain text in your personal folder. Keep it anyway?",
+  "memory.secret_ask_card": "This looks like a card number. It would be kept as plain text in your personal folder. Keep it anyway?",
+  "memory.secret_ask_key": "This looks like an access key. It would be kept as plain text in your personal folder. Keep it anyway?",
+  "memory.secret_ask_id_number": "This looks like an ID number. It would be kept as plain text in your personal folder. Keep it anyway?"
+}

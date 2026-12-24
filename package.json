@@ -1,0 +1,13 @@
+{
+  "name": "release6",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal assistant that keeps what it learns and repairs its own code with your approval.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test",
+    "gate": "node tools/privacy_gate.js --repo"
+  }
+}

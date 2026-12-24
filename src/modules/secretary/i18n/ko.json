@@ -1,0 +1,9 @@
+{
+  "secretary.time_unclear": "시간을 이해하지 못했습니다: {expression}",
+  "secretary.bad_time": "날짜나 시각이 올바르지 않습니다: {value}",
+  "secretary.not_found": "일정 id {id}를 찾지 못했습니다.",
+  "secretary.reminder": "알림: {title} ({time})",
+  "secretary.brief_line": "오늘 일정 {count}건. 첫 일정: {first}",
+  "secretary.brief_none": "오늘 등록된 일정이 없습니다.",
+  "secretary.store_broken": "일정 파일 {file} 을 읽을 수 없습니다. 아무것도 바꾸지 않았습니다."
+}

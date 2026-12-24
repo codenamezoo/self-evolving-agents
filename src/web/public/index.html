@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-ui="window.ui.talk">Talk</a>
+<header>
+  <strong data-ui="app.title">Assistant</strong>
+  <nav>
+    <button type="button" id="nav-talk" class="tab" data-ui="window.ui.talk" aria-pressed="true">Talk</button>
+    <button type="button" id="nav-changes" class="tab" data-ui="window.ui.changes" aria-pressed="false">Changes</button>
+    <button type="button" id="nav-settings" class="tab" data-ui="window.ui.settings" aria-pressed="false">Settings</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="view-talk" class="view">
+    <form id="ask" autocomplete="off">
+      <label class="sr" for="q" data-ui="window.ui.placeholder">Ask anything</label>
+      <input id="q" name="q" autocomplete="off">
+      <button type="submit" data-ui="window.ui.send">Send</button>
+      <button type="button" id="new-chat" data-ui="window.ui.new_chat">New chat</button>
+    </form>
+    <figure id="table" class="table-block">
+      <svg id="table-svg" viewBox="0 0 360 240" role="img" aria-labelledby="table-caption"></svg>
+      <figcaption id="table-caption" aria-live="polite"></figcaption>
+    </figure>
+    <ul id="jobs" class="list" aria-live="polite"></ul>
+    <section class="notes-block" aria-labelledby="notes-heading">
+      <div class="notes-head">
+        <h2 id="notes-heading" data-ui="window.ui.notifications">Notifications</h2>
+        <button type="button" id="notify-enable" data-ui="window.ui.notify_enable">Desktop alerts</button>
+      </div>
+      <ul id="notes" class="list"></ul>
+    </section>
+  </section>
+
+  <section id="view-changes" class="view" hidden>
+    <ul id="repair-cards" class="list" aria-live="polite"></ul>
+    <div id="repair-detail" hidden></div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <form id="settings-form">
+      <label>
+        <span data-ui="window.ui.language">Language</span>
+        <select id="set-language" name="core.language">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
+
+      <label>
+        <span data-ui="window.ui.model_provider">Model provider</span>
+        <select id="set-model-provider" name="core.model.provider"></select>
+      </label>
+      <label>
+        <span data-ui="window.ui.model_name">Model</span>
+        <input id="set-model-name" name="core.model.name" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.model_base_url">Model server</span>
+        <input id="set-model-base" name="core.model.base_url" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.model_key">Model key</span>
+        <span id="model-key-state" class="key-state"></span>
+        <input id="set-model-key" type="password" autocomplete="new-password">
+      </label>
+
+      <label>
+        <span data-ui="window.ui.fallback_provider">Stand-in provider</span>
+        <select id="set-fallback-provider" name="core.model.fallback.provider"></select>
+      </label>
+      <label>
+        <span data-ui="window.ui.fallback_name">Stand-in model</span>
+        <input id="set-fallback-name" name="core.model.fallback.name" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.fallback_base_url">Stand-in server</span>
+        <input id="set-fallback-base" name="core.model.fallback.base_url" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.fallback_key">Stand-in key</span>
+        <span id="fallback-key-state" class="key-state"></span>
+        <input id="set-fallback-key" type="password" autocomplete="new-password">
+      </label>
+
+      <label>
+        <span data-ui="window.ui.search_provider">Search provider</span>
+        <select id="set-search-provider" name="core.search.provider"></select>
+      </label>
+      <label>
+        <span data-ui="window.ui.search_base_url">Search server</span>
+        <input id="set-search-base" name="core.search.base_url" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.search_key">Search key</span>
+        <span id="search-key-state" class="key-state"></span>
+        <input id="set-search-key" type="password" autocomplete="new-password">
+      </label>
+
+      <label class="check">
+        <input id="set-brief" type="checkbox" name="secretary.morning_brief">
+        <span data-ui="window.ui.morning_brief">Morning brief</span>
+      </label>
+      <label>
+        <span data-ui="window.ui.morning_brief_time">Brief time</span>
+        <input id="set-brief-time" name="secretary.morning_brief_time" type="time">
+      </label>
+
+      <label class="check">
+        <input id="set-push-telegram" type="checkbox" name="core.push.telegram">
+        <span data-ui="window.ui.push_telegram">Also send to Telegram</span>
+      </label>
+      <label>
+        <span data-ui="window.ui.telegram_chat">Telegram chat id</span>
+        <input id="set-telegram-chat" name="core.push.telegram_chat_id" autocomplete="off">
+      </label>
+      <label>
+        <span data-ui="window.ui.telegram_token">Telegram bot token</span>
+        <span id="telegram-key-state" class="key-state"></span>
+        <input id="set-telegram-key" type="password" autocomplete="new-password">
+      </label>
+      <p class="row">
+        <button id="push-test" type="button" data-ui="window.ui.push_test">Send a test</button>
+        <span id="push-test-result" class="key-state"></span>
+      </p>
+
+      <label>
+        <span data-ui="window.ui.budget_daily">Daily tokens</span>
+        <input id="set-budget-daily" name="core.budget.daily_tokens" type="number" min="0" step="1">
+      </label>
+      <label>
+        <span data-ui="window.ui.budget_background">Background tokens</span>
+        <input id="set-budget-background" name="core.budget.background_daily_tokens" type="number" min="0" step="1">
+      </label>
+
+      <details>
+        <summary data-ui="window.ui.more_settings">More settings</summary>
+        <div id="more-settings"></div>
+      </details>
+    </form>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

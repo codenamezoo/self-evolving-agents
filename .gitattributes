@@ -1,0 +1,6 @@
+# Every checkout gets LF, whatever the machine's git line-ending setting: the gate and the
+# repair tests compare files byte for byte (a Windows clone with autocrlf failed 11 tests).
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.sqlite binary

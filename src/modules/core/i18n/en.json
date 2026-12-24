@@ -1,0 +1,6 @@
+{
+  "core.setting_locked": "The setting {key} is changed only on the Settings page.",
+  "core.setting_unknown": "There is no setting {key}.",
+  "core.setting_bad": "{value} is not a value the setting {key} takes.",
+  "core.setting_not_asked": "Settings change only when the person asks: {key} was not changed."
+}

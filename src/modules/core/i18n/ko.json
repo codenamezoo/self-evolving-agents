@@ -1,0 +1,6 @@
+{
+  "core.setting_locked": "{key} 설정은 설정 페이지에서만 바꿀 수 있습니다.",
+  "core.setting_unknown": "{key} 라는 설정은 없습니다.",
+  "core.setting_bad": "{value} 는 {key} 설정에 넣을 수 있는 값이 아닙니다.",
+  "core.setting_not_asked": "설정은 사람이 부탁할 때만 바꿉니다: {key} 는 그대로입니다."
+}

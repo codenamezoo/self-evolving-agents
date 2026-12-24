@@ -1,0 +1,9 @@
+{
+  "secretary.time_unclear": "I could not work out that time: {expression}",
+  "secretary.bad_time": "That date or time is not valid: {value}",
+  "secretary.not_found": "No schedule item with id {id}.",
+  "secretary.reminder": "Reminder: {title} at {time}",
+  "secretary.brief_line": "Today: {count} item(s). First: {first}",
+  "secretary.brief_none": "Nothing on the schedule today.",
+  "secretary.store_broken": "The schedule file {file} cannot be read. Nothing was changed."
+}

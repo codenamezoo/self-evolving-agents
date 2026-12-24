@@ -1,0 +1,5 @@
+{
+  "research.no_findings": "No verified findings on the public web for that question.",
+  "research.url_refused": "That address is not allowed: {url}",
+  "research.fetch_failed": "Could not read {url} ({reason})."
+}

@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+# personal data never lives in the repo
+home/
+.release6_private/
